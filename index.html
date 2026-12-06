@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ประชุมยอดขายประจำเดือน ตุลาคม 2569</title>
+<title>ประชุมยอดขายประจำเดือน พฤศจิกายน 2569</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -213,6 +213,42 @@ tbody tr:hover td{background:#fbfaf6}
 }
 .barwrap:hover .bartip,.barwrap:focus .bartip{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
+
+<style>
+:root{
+  --ink:#1c2b22; --paper:#f3f6f1; --card:#ffffff;
+  --line:#dde6dc; --mut:#5c6b5f;
+  --teal:#0f7a43; --teal-d:#0a5730;
+  --amber:#d9a420; --red:#c0392b; --green:#1f8a4c;
+  --shopee:#ee4d2d; --lazada:#7b1fa2; --fb:#1877f2;
+  --xmas-red:#c0392b; --xmas-green:#0f7a43; --xmas-gold:#d4a526;
+  --shadow:0 1px 3px rgba(20,43,34,.07),0 8px 30px rgba(20,43,34,.08);
+}
+body{background:linear-gradient(170deg,#eef5ee 0%,#f3f6f1 45%,#f6f3ec 100%)!important;color:var(--ink)}
+/* progress bar on top -> festive gradient */
+.progress{background:linear-gradient(90deg,var(--xmas-red),var(--xmas-gold),var(--xmas-green))!important}
+/* snow */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snow i{position:absolute;top:-5vh;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(60,90,70,.25);
+  animation-name:snowfall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes snowfall{0%{transform:translateY(-5vh) translateX(0) rotate(0)}100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+/* festive top ribbon with twinkling lights on each slide */
+.lights{position:absolute;top:0;left:0;right:0;height:16px;pointer-events:none;z-index:4;display:flex;justify-content:space-around;align-items:flex-start;overflow:hidden}
+.lights b{width:9px;height:9px;border-radius:50%;margin-top:3px;display:block;animation:twinkle 1.8s infinite ease-in-out}
+.lights b:nth-child(4n+1){background:var(--xmas-red);box-shadow:0 0 6px var(--xmas-red)}
+.lights b:nth-child(4n+2){background:var(--xmas-gold);box-shadow:0 0 6px var(--xmas-gold);animation-delay:.4s}
+.lights b:nth-child(4n+3){background:var(--xmas-green);box-shadow:0 0 6px var(--xmas-green);animation-delay:.8s}
+.lights b:nth-child(4n+4){background:#2e86de;box-shadow:0 0 6px #2e86de;animation-delay:1.2s}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lights b{animation:none;opacity:.8}}
+/* cover badge dot red */
+.cover .dot{background:var(--xmas-red)!important}
+/* ads cards: compact tables so 3 fit the row */
+.grid.cols-3 .card table{font-size:.76rem}
+.grid.cols-3 .card th,.grid.cols-3 .card td{padding:6px 7px}
+</style>
+
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -227,28 +263,9 @@ tbody tr:hover td{background:#fbfaf6}
 <div class="slide-no" id="sno"></div>
 <div class="hint">ใช้ปุ่ม ← → หรือคลิกเพื่อเลื่อนสไลด์</div>
 <script>
-const SALES={"ร้อยเอ็ด": {"target": 1555000, "actual": 1494137, "staff": [{"name": "ทิว", "g": {"sh": [400000, 410523], "lz": [200000, 138393]}, "total": 548916, "prev": 479965, "gprev": {"sh": 310621, "lz": 169344}}, {"name": "ปุ๊กปิ๊ก", "g": {"sh": [50000, 30244], "lz": [50000, 29484], "fb": [200000, 136920]}, "total": 196648, "prev": 306341, "gprev": {"sh": 17819, "lz": 23113, "fb": 265409}}, {"name": "ขวัญ", "g": {"sh": [120000, 124015], "fb": [60000, 55740]}, "total": 179755, "prev": 147508, "gprev": {"sh": 122818, "fb": 24690}}, {"name": "แนน", "g": {"sh": [80000, 116807], "fb": [60000, 17540]}, "total": 134347, "prev": 55771, "gprev": {"sh": 55771, "fb": null}}, {"name": "โอ", "g": {"sh": [50000, 33856], "fb": [100000, 60042]}, "total": 93898, "prev": 68020, "gprev": {"sh": 18030, "fb": 49990}}, {"name": "อั้ม", "g": {"fb": [200000, 293599]}, "total": 293599, "prev": 132903, "gprev": {"fb": 132903}}], "prev": 1254405}, "มหาสารคาม": {"target": 250000, "actual": 181817, "staff": [{"name": "ปาย", "g": {"sh": [200000, 144371], "lz": [25000, 27576], "fb": [25000, 9870]}, "total": 181817, "prev": 138170, "gprev": {"sh": 111426, "lz": 9574, "fb": 17170}}], "prev": 138170}, "อุบล": {"target": 300000, "actual": 442937, "staff": [{"name": "เฟิน", "g": {"sh": [120000, 238548], "fb": [50000, 40320]}, "total": 278868, "prev": 110407, "gprev": {"sh": 99577, "fb": 10830}}, {"name": "วิว", "g": {"sh": [100000, 154779], "fb": [30000, 9290]}, "total": 164069, "prev": 86422, "gprev": {"sh": 86422, "fb": null}}], "prev": 196829}, "ขอนแก่น": {"target": 250000, "actual": 260599, "staff": [{"name": "วาส", "g": {"sh": [100000, 113239], "lz": [0, 6151], "fb": [150000, 106844]}, "total": 226234, "prev": 197803, "gprev": {"sh": 83353, "lz": null, "fb": 114450}}, {"name": "นุ่น", "g": {"sh": [25000, 15484], "fb": [25000, 17600]}, "total": 33084, "prev": 40977, "gprev": {"sh": 33717, "fb": 7260}}], "prev": 250282}, "กาฬสินธุ์": {"target": 1000000, "actual": 985491, "staff": [{"name": "มีมี่", "g": {"sh": [200000, 215936], "lz": [140000, 151183], "fb": [null, 22310]}, "note": "Facebook ไม่ได้ตั้งเป้า", "total": 389429, "prev": 330492, "gprev": {"sh": 196935, "lz": 133557, "fb": null}}, {"name": "พริ้ม", "g": {"sh": [270000, 229255], "lz": [50000, 31076], "fb": [null, 3680]}, "note": "Facebook ไม่ได้ตั้งเป้า", "total": 264011, "prev": 326336, "gprev": {"sh": 266537, "lz": 44639, "fb": 15160}}, {"name": "นุ๊กเกอร์", "g": {"sh": [110000, 110604], "lz": [80000, 77495], "fb": [30000, 54123]}, "total": 242222, "prev": 206043, "gprev": {"sh": 105676, "lz": 72857, "fb": 27510}}, {"name": "อามมี่", "g": {"sh": [30000, 67587], "lz": [30000, 4642], "fb": [60000, 54123]}, "total": 126352, "prev": 102377, "gprev": {"sh": 29532, "lz": 22475, "fb": 50370}}], "prev": 966088}}, ADS={"sh": {"limit": 20, "rows": []}, "lz": {"limit": 20, "rows": [{"branch": "กาฬสินธุ์", "name": "พริ้ม", "sales": 31076, "ads": 8453, "pc": 27.201055476895352}, {"branch": "กาฬสินธุ์", "name": "อามมี่", "sales": 4642, "ads": 5671, "pc": 122.16716932356744}]}, "fb": {"limit": 35, "rows": [{"branch": "กาฬสินธุ์", "name": "อามมี่", "sales": 17600, "ads": 10707, "pc": 60.83522727272728}, {"branch": "อุบล", "name": "วิว", "sales": 9290, "ads": 7759, "pc": 83.51991388589882}, {"branch": "สารคาม", "name": "ปาย", "sales": 9870, "ads": 7265, "pc": 73.60688956433637}]}}, NOV=[{"branch": "ร้อยเอ็ด", "target": 1605000, "actual": 324480}, {"branch": "มหาสารคาม", "target": 255000, "actual": 73582}, {"branch": "อุบล", "target": 500000, "actual": 61358}, {"branch": "ขอนแก่น", "target": 300000, "actual": 112138}, {"branch": "กาฬสินธุ์", "target": 1080000, "actual": 230610}];
-// ---- winter snow ----
-(function(){
-  const snow=document.getElementById('snow'); if(!snow) return;
-  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce) return;
-  const glyphs=['❅','❆','❄','•','*'];
-  const N=55;
-  let html='';
-  for(let i=0;i<N;i++){
-    const left=Math.random()*100;
-    const size=(Math.random()*14+8).toFixed(1);
-    const dur=(Math.random()*8+7).toFixed(1);
-    const delay=(-Math.random()*15).toFixed(1);
-    const drift=(Math.random()*120-60).toFixed(0);
-    const op=(Math.random()*0.5+0.35).toFixed(2);
-    const g=glyphs[Math.floor(Math.random()*glyphs.length)];
-    html+=`<i style="left:${left}vw;font-size:${size}px;opacity:${op};animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px">${g}</i>`;
-  }
-  snow.innerHTML=html;
-})();
-const PNAME={sh:'Shopee',lz:'Lazada',fb:'Facebook'};
+const SALES={"ร้อยเอ็ด": {"target": 1605000, "actual": 1273287, "staff": [{"name": "ทิว", "g": {"sh": [440000, 319311], "lz": [160000, 97382]}, "total": 416693, "prev": 548916, "gprev": {"sh": 410523, "lz": 138393}}, {"name": "ปุ๊กปิ๊ก", "g": {"sh": [50000, 38653], "lz": [50000, 36108], "fb": [150000, 122520]}, "total": 197281, "prev": 196648, "gprev": {"sh": 30244, "lz": 29484, "fb": 136920}}, {"name": "ขวัญ", "g": {"sh": [130000, 147929], "fb": [60000, 23915]}, "total": 171844, "prev": 179755, "gprev": {"sh": 124015, "fb": 55740}}, {"name": "แนน", "g": {"sh": [120000, 144928], "fb": [40000, 18478]}, "total": 163406, "prev": 134347, "gprev": {"sh": 116807, "fb": 17540}}, {"name": "โอ", "g": {"sh": [50000, 29728], "fb": [100000, 43721], "tm": [5000, 0]}, "total": 73449, "prev": 93898, "gprev": {"sh": 33856, "fb": 60042, "tm": null}}, {"name": "อั้ม", "g": {"fb": [250000, 194455]}, "total": 194455, "prev": 293599, "gprev": {"fb": 293599}}], "prev": 1494137}, "มหาสารคาม": {"target": 255000, "actual": 224751, "staff": [{"name": "ปาย", "g": {"sh": [200000, 186194], "lz": [30000, 22477.33], "fb": [25000, 16080]}, "total": 224751.33000000002, "prev": 181817, "gprev": {"sh": 144371, "lz": 27576, "fb": 9870}}], "prev": 181817}, "อุบล": {"target": 500000, "actual": 248578, "staff": [{"name": "เฟิน", "g": {"sh": [250000, 150997], "fb": [50000, 11350]}, "total": 162347, "prev": 278868, "gprev": {"sh": 238548, "fb": 40320}}, {"name": "วิว", "g": {"sh": [100000, 86231], "fb": [30000, 0]}, "total": 86231, "prev": 164069, "gprev": {"sh": 154779, "fb": 9290}}], "prev": 442937}, "ขอนแก่น": {"target": 300000, "actual": 315096, "staff": [{"name": "วาส", "g": {"sh": [100000, 109293], "lz": [0, 4500], "fb": [150000, 131219.2]}, "total": 245012.2, "prev": 226234, "gprev": {"sh": 113239, "lz": 6151, "fb": 106844}}, {"name": "หนึ่ง", "g": {"sh": [25000, 49974], "fb": [25000, 21110]}, "note": "คนใหม่", "total": 71084, "prev": null, "gprev": {"sh": null, "fb": null}}], "prev": 260599}, "กาฬสินธุ์": {"target": 1080000, "actual": 793530, "staff": [{"name": "มีมี่", "g": {"sh": [230000, 188808], "lz": [170000, 92972], "fb": [null, 7080]}, "note": "Facebook ไม่ได้ตั้งเป้า", "total": 288860, "prev": 389429, "gprev": {"sh": 215936, "lz": 151183, "fb": 22310}}, {"name": "พริ้ม", "g": {"sh": [240000, 124833], "lz": [50000, 43830]}, "total": 168663, "prev": 264011, "gprev": {"sh": 229255, "lz": 31076}}, {"name": "นุ๊กเกอร์", "g": {"sh": [120000, 129125], "lz": [80000, 21541.8], "fb": [70000, 61810.7]}, "total": 212477.5, "prev": 242222, "gprev": {"sh": 110604, "lz": 77495, "fb": 54123}}, {"name": "อามมี่", "g": {"sh": [80000, 83171], "lz": [10000, 18463], "fb": [30000, 21350]}, "total": 122984, "prev": 126352, "gprev": {"sh": 67587, "lz": 4642, "fb": 54123}}], "prev": 985491}}, ADS={"sh": {"limit": 20, "rows": [{"branch": "ร้อยเอ็ด", "name": "ทิว", "sales": 331733, "ads": 83995, "pc": 25.32006161581754}, {"branch": "กาฬสินธุ์", "name": "พริ้ม", "sales": 124833, "ads": 33170, "pc": 26.57149952336321}, {"branch": "ร้อยเอ็ด", "name": "ปุ๊กปิ๊ก", "sales": 38653, "ads": 9630, "pc": 24.91397821643857}], "praise": []}, "lz": {"limit": 20, "rows": [{"branch": "กาฬสินธุ์", "name": "มีมี่", "sales": 92972, "ads": 24182, "pc": 26.009981499806393}, {"branch": "กาฬสินธุ์", "name": "พริ้ม", "sales": 43830, "ads": 12947, "pc": 29.539128450832763}, {"branch": "กาฬสินธุ์", "name": "นุ๊กเกอร์", "sales": 21541, "ads": 10325, "pc": 47.93185088900237}, {"branch": "มหาสารคาม", "name": "ปาย", "sales": 22477, "ads": 5350, "pc": 23.802108822351737}], "praise": ["อามมี่ (กาฬสินธุ์)"]}, "fb": {"limit": 35, "rows": [{"branch": "ร้อยเอ็ด", "name": "ขวัญ", "sales": 23915, "ads": 18857, "pc": 78.85009408321137}, {"branch": "อุบล", "name": "วิว", "sales": 0, "ads": 7156, "pc": null}, {"branch": "อุบล", "name": "เฟิน", "sales": 11350, "ads": 9745, "pc": 85.8590308370044}, {"branch": "มหาสารคาม", "name": "ปาย", "sales": 16080, "ads": 7551, "pc": 46.9589552238806}], "praise": ["อามมี่ (กาฬสินธุ์)"]}}, DEC=[{"branch": "ร้อยเอ็ด", "target": 1605000, "actual": 306567.25}, {"branch": "มหาสารคาม", "target": 255000, "actual": 25514.56}, {"branch": "อุบล", "target": 500000, "actual": 45178}, {"branch": "ขอนแก่น", "target": 300000, "actual": 46481}, {"branch": "กาฬสินธุ์", "target": 1080000, "actual": 100657}];
+const PNAME={sh:'Shopee',lz:'Lazada',fb:'Facebook',tm:'Thaimart'};
+const PCLS={sh:'sh',lz:'lz',fb:'fb',tm:'tm'};
 const fmt = n => n==null ? '–' : Math.round(n).toLocaleString('en-US');
 function tgtColor(pc){ return pc>=85?'var(--green)':pc>=60?'var(--amber)':'var(--red)'; }
 function chgBadge(cur,prev){
@@ -265,34 +282,34 @@ function sCover(){
   const tP=Object.values(SALES).reduce((s,d)=>s+(d.prev||0),0);
   const ch=(tA-tP)/tP*100;
   return `<div class="slide-inner cover">
-    <div class="badge"><span class="dot"></span> รายงานประจำเดือน · ทุกสาขา</div>
+    <div class="badge"><span class="dot"></span> 🎄 รายงานประจำเดือน · ทุกสาขา</div>
     <div class="eyebrow">Monthly Sales Review</div>
-    <h1>ประชุมยอดขายประจำเดือน<br>ตุลาคม 2569</h1>
-    <p class="sub">สรุปยอดขายเทียบเป้าหมายและเทียบเดือนก่อน (กันยายน) การควบคุม % ค่าโฆษณา
-    ค่าธรรมเนียมแพลตฟอร์ม ข้อเสนอแนะ และความคืบหน้าเป้าหมายเดือนพฤศจิกายน</p>
+    <h1>ประชุมยอดขายประจำเดือน<br>พฤศจิกายน 2569</h1>
+    <p class="sub">สรุปยอดขายเทียบเป้าหมายและเทียบเดือนก่อน (ตุลาคม) การควบคุม % ค่าโฆษณา
+    ค่าธรรมเนียมแพลตฟอร์ม ข้อเสนอแนะ และความคืบหน้าเป้าหมายเดือนธันวาคม</p>
     <div class="cover-stats">
       <div class="cover-stat"><div class="v">${fmt(tA)}</div><div class="l">ยอดขายรวม 5 สาขา (บาท)</div></div>
       <div class="cover-stat"><div class="v">${(tA/tT*100).toFixed(1)}%</div><div class="l">ของเป้ารวม ${fmt(tT)}</div></div>
-      <div class="cover-stat"><div class="v" style="color:${ch>=0?'var(--green)':'var(--red)'}">${ch>=0?'+':''}${ch.toFixed(1)}%</div><div class="l">เทียบเดือน ก.ย.</div></div>
+      <div class="cover-stat"><div class="v" style="color:${ch>=0?'var(--green)':'var(--red)'}">${ch>=0?'+':''}${ch.toFixed(1)}%</div><div class="l">เทียบเดือน ต.ค.</div></div>
     </div>
   </div>`;
 }
 
 function sAgenda(){
   const items=[
-    ['01','ยอดขายเทียบเป้า','ภาพรวม 5 สาขา + เทียบเดือน ก.ย.'],
+    ['01','ยอดขายเทียบเป้า','ภาพรวม 5 สาขา + เทียบเดือน ต.ค.'],
     ['02','เจาะรายสาขา','เป้า/ทำได้รายคน + เทียบเดือนก่อน'],
     ['03','% ค่าโฆษณา ต่อยอดขาย','โฟกัสเซลล์ที่ใช้ค่าโฆษณาสูง ทั้ง 3 แพลตฟอร์ม'],
     ['04','ค่าธรรมเนียมแพลตฟอร์ม','Shopee และ Lazada'],
-    ['05','ข้อเสนอแนะ','การทำเพจสินค้านำเข้า และยิง Ads'],
-    ['06','เป้าหมายเดือน พ.ย.','ความคืบหน้ายอดขาย ณ วันที่ 9'],
+    ['05','ข้อเสนอแนะ','การอบรมการใช้งาน AI'],
+    ['06','เป้าหมายเดือน ธ.ค.','ความคืบหน้ายอดขาย ณ วันที่ 5'],
   ];
   return `<div class="slide-inner">
     <div class="eyebrow">Agenda</div>
-    <h2>หัวข้อการประชุมวันนี้</h2>
+    <h2>หัวข้อการประชุมวันนี้ 🎅</h2>
     <div class="grid cols-3" style="margin-top:22px">
     ${items.map(([n,t,d])=>`<div class="card">
-      <div class="num" style="font-size:1.5rem;font-weight:700;color:var(--teal)">${n}</div>
+      <div class="num" style="font-size:1.5rem;font-weight:700;color:var(--xmas-green)">${n}</div>
       <h3 style="margin-top:6px">${t}</h3>
       <p style="color:var(--mut);font-size:.86rem;margin-top:4px;line-height:1.45">${d}</p>
     </div>`).join('')}
@@ -303,9 +320,9 @@ function sAgenda(){
 function sOverview(){
   const rows=Object.entries(SALES).map(([b,d])=>({b,...d,pc:d.actual/d.target*100})).sort((a,b)=>b.pc-a.pc);
   return `<div class="slide-inner">
-    <div class="eyebrow">01 · Sales vs Target · ตุลาคม</div>
+    <div class="eyebrow">01 · Sales vs Target · พฤศจิกายน</div>
     <h2>ยอดขายเทียบเป้าหมาย — ภาพรวมรายสาขา</h2>
-    <p class="sub">แต่ละสาขาทำยอดได้กี่ % ของเป้า และเทียบกับเดือนกันยายน (▲ เพิ่มขึ้น / ▼ ลดลง)</p>
+    <p class="sub">แต่ละสาขาทำยอดได้กี่ % ของเป้า และเทียบกับเดือนตุลาคม (▲ เพิ่มขึ้น / ▼ ลดลง)</p>
     <div style="margin-top:20px">
     ${rows.map(r=>`<div class="tgt">
       <span class="nm">${r.b}</span>
@@ -313,14 +330,14 @@ function sOverview(){
       <span class="meta" style="width:250px">ทำได้ <b>${fmt(r.actual)}</b> / เป้า <b>${fmt(r.target)}</b> &nbsp;${chgBadge(r.actual,r.prev)}</span>
     </div>`).join('')}
     </div>
-    <p class="sub" style="margin-top:16px;font-size:.85rem">* ป้ายเทียบเดือน ก.ย. — ▲ เขียว = ยอดเพิ่มขึ้น, ▼ แดง = ยอดลดลง</p>
+    <p class="sub" style="margin-top:16px;font-size:.85rem">* ป้ายเทียบเดือน ต.ค. — ▲ เขียว = ยอดเพิ่มขึ้น, ▼ แดง = ยอดลดลง</p>
   </div>`;
 }
 
 function sBranch(bname){
   const d=SALES[bname]; const pc=d.actual/d.target*100;
   const platRow=(st)=>{
-    const order=['sh','lz','fb'].filter(p=>st.g&&st.g[p]);
+    const order=['sh','lz','fb','tm'].filter(p=>st.g&&st.g[p]);
     const cells=order.map(p=>{
       const [tg,ac]=st.g[p]; const acN=ac==null?0:ac;
       const has=tg!=null&&tg>0; const ppc=has?acN/tg*100:null;
@@ -331,13 +348,14 @@ function sBranch(bname){
       if(pv==null){ tip=`${PNAME[p]} · ไม่มีข้อมูลเดือนที่แล้ว`; }
       else{ const diff=acN-pv; const up=diff>=0; const dcol=up?'#7ef0a8':'#ff9d8f';
         tip=`${PNAME[p]} · เดือนที่แล้ว ${fmt(pv)} บาท<br><span style="color:${dcol}">${up?'▲':'▼'} ต่างกัน ${up?'+':'-'}${fmt(Math.abs(diff))} บาท</span>`; }
+      const chipStyle = p==='tm'?'background:#2e7d32':'';
       return `<div style="margin:5px 0">
         <div style="display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:2px">
-          <span><span class="chip ${p}" style="font-size:.6rem;padding:1px 7px">${PNAME[p]}</span></span>
+          <span><span class="chip ${PCLS[p]}" style="font-size:.6rem;padding:1px 7px;${chipStyle}">${PNAME[p]}</span></span>
           <span class="num" style="color:var(--mut)">ทำได้ ${fmt(ac)}${has?' / เป้า '+fmt(tg):''} ${ppc!=null?'· <b style="color:'+col+'">'+ppc.toFixed(0)+'%</b>':''}</span>
         </div>
         <div class="barwrap" tabindex="0">
-          <div style="height:9px;background:#f0ede4;border-radius:5px;overflow:hidden">
+          <div style="height:9px;background:#eceee9;border-radius:5px;overflow:hidden">
             <div style="height:100%;width:${barW}%;background:${col};border-radius:5px"></div></div>
           <span class="bartip">${tip}</span>
         </div>
@@ -348,14 +366,14 @@ function sBranch(bname){
         <h3 style="font-size:1rem">${st.name}${st.note?' <span style="font-size:.7rem;color:var(--mut);font-weight:400">('+st.note+')</span>':''}</h3>
         ${chgBadge(st.total,st.prev)}
       </div>
-      <div style="font-size:.76rem;color:var(--mut);margin-bottom:6px">ยอดรวม <b class="num" style="color:var(--ink)">${fmt(st.total)}</b>${st.prev?' · ก.ย. '+fmt(st.prev):''}</div>
+      <div style="font-size:.76rem;color:var(--mut);margin-bottom:6px">ยอดรวม <b class="num" style="color:var(--ink)">${fmt(st.total)}</b>${st.prev?' · ต.ค. '+fmt(st.prev):''}</div>
       ${cells}
     </div>`;
   };
   const n=d.staff.length; const colClass=n<=2?'cols-2':'cols-3';
   return `<div class="slide-inner">
     <div class="eyebrow">02 · Branch Focus · ${bname}</div>
-    <h2>สาขา${bname} — ยอดขายเทียบเป้า (ตุลาคม)</h2>
+    <h2>สาขา${bname} — ยอดขายเทียบเป้า (พฤศจิกายน)</h2>
     <div class="hero-tgt" style="margin-top:12px">
       <div style="text-align:center;flex:none">
         <div class="bigpct" style="font-size:2.4rem;color:${tgtColor(pc)}">${pc.toFixed(1)}%</div>
@@ -367,7 +385,7 @@ function sBranch(bname){
         <div class="num" style="font-weight:700;font-size:1.05rem;color:var(--ink)">${fmt(d.target)}</div>
       </div>
       <div style="flex:none;text-align:right;border-left:1px solid var(--line);padding-left:16px">
-        <div style="color:var(--mut);font-size:.78rem">เทียบ ก.ย. ${d.prev?fmt(d.prev):'-'}</div>
+        <div style="color:var(--mut);font-size:.78rem">เทียบ ต.ค. ${d.prev?fmt(d.prev):'-'}</div>
         <div>${chgBadge(d.actual,d.prev)}</div>
       </div>
     </div>
@@ -382,20 +400,21 @@ function sAds(){
     const d=ADS[plat]; const limit=d.limit;
     const rows=d.rows.slice().sort((a,b)=>(b.pc||0)-(a.pc||0));
     const chip=`<span class="chip ${plat}">${PNAME[plat]}</span> <span style="color:var(--mut);font-size:.8rem">เกณฑ์ ≤${limit}%</span>`;
+    const praise=(d.praise&&d.praise.length)?`<p style="color:var(--green);font-size:.78rem;margin-top:8px">👏 ชมเชย เดือนนี้ไม่ติดเกณฑ์แล้ว: <b>${d.praise.join(', ')}</b></p>`:'';
     if(rows.length===0){
       return `<div class="card" style="padding:16px 18px">
         <div style="margin-bottom:8px">${chip}</div>
-        <p style="color:var(--green);font-weight:600;font-size:.9rem">✓ เดือนนี้ไม่มีเซลล์ที่ค่าโฆษณาเกินเกณฑ์</p></div>`;
+        <p style="color:var(--green);font-weight:600;font-size:.9rem">✓ เดือนนี้ไม่มีเซลล์ที่ค่าโฆษณาเกินเกณฑ์</p>${praise}</div>`;
     }
     return `<div class="card" style="padding:16px 18px">
       <div style="margin-bottom:10px">${chip}</div>
       <table style="font-size:.82rem"><thead><tr><th>เซลล์</th><th>สาขา</th><th>ยอดขาย</th><th>ค่าโฆษณา</th><th>%</th></tr></thead>
       <tbody>
-      ${rows.map(r=>{const over=r.pc>limit;
+      ${rows.map(r=>{const over=r.pc!=null&&r.pc>limit; const noSale=r.pc==null;
         return `<tr><td><b>${r.name}</b></td><td>${r.branch}</td>
           <td class="num">${fmt(r.sales)}</td><td class="num">${fmt(r.ads)}</td>
-          <td><span class="flag ${over?'':'ok'}">${r.pc.toFixed(1)}%</span></td></tr>`;}).join('')}
-      </tbody></table></div>`;
+          <td>${noSale?'<span class="flag">ยอด 0</span>':'<span class="flag '+(over?'':'ok')+'">'+r.pc.toFixed(1)+'%</span>'}</td></tr>`;}).join('')}
+      </tbody></table>${praise}</div>`;
   };
   return `<div class="slide-inner">
     <div class="eyebrow">03 · Ads Control</div>
@@ -419,52 +438,36 @@ function sFeeTitle(){
     </div>
     <a href="https://laz-shop-dashboard-develop-methyl.netlify.app/" target="_blank" rel="noopener noreferrer"
       style="display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:1.15rem;font-weight:700;
-      color:#fff;background:var(--teal);text-decoration:none;padding:16px 32px;border-radius:14px;
+      color:#fff;background:var(--xmas-green);text-decoration:none;padding:16px 32px;border-radius:14px;
       box-shadow:var(--shadow);width:max-content">🔗 เปิด Dashboard ค่าธรรมเนียม</a>
     <p style="color:var(--mut);font-size:.8rem;margin-top:12px;word-break:break-all">laz-shop-dashboard-develop-methyl.netlify.app</p>
   </div>`;
 }
 
 function sRec(){
-  const tiers=[
-    ['กำไร 1 – 10,000 บาท','15%',15],
-    ['กำไร 10,001 – 30,000 บาท','20%',20],
-    ['กำไร 30,001 บาท ขึ้นไป','25%',25],
-  ];
-  return `<div class="slide-inner">
+  return `<div class="slide-inner cover">
     <div class="eyebrow">05 · Recommendation</div>
-    <h2>ข้อเสนอแนะ — ตารางอัตราส่วนแบ่งกำไร</h2>
-    <p class="sub">การทำเพจสินค้านำเข้า และยิง Ads · อัตราส่วนแบ่งกำไรแบบขั้นบันได</p>
-    <div style="margin-top:22px;max-width:900px">
-      <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);font-weight:600;padding:0 4px 8px;letter-spacing:.02em">
-        <span>ช่วงกำไร (บาท)</span><span>อัตราส่วนแบ่ง (%)</span>
+    <h1>ข้อเสนอแนะ</h1>
+    <div class="card" style="margin-top:22px;padding:28px 32px;max-width:720px;border-left:5px solid var(--xmas-red)">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <span style="font-size:1.8rem">🤖</span>
+        <h2 style="color:var(--xmas-green);font-size:clamp(1.2rem,2.6vw,1.7rem)">การอบรมการใช้งาน AI</h2>
       </div>
-      ${tiers.map(([label,pct,v])=>`<div class="card" style="display:flex;align-items:center;gap:20px;padding:18px 24px;margin-bottom:12px">
-        <div style="flex:1;font-size:1.1rem;font-weight:600">${label}</div>
-        <div style="flex:1;display:flex;align-items:center;gap:14px">
-          <span class="num" style="font-size:1.25rem;font-weight:700;color:var(--teal);white-space:nowrap">อัตรา ${pct}</span>
-          <div style="flex:1;height:12px;background:#f0ede4;border-radius:6px;overflow:hidden">
-            <div style="height:100%;width:${v/25*100}%;background:var(--teal);border-radius:6px"></div>
-          </div>
-        </div>
-      </div>`).join('')}
-    </div>
-    <div style="margin-top:22px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 24px;max-width:640px;margin-left:auto;margin-right:auto;box-shadow:var(--shadow)">
-      <div style="color:var(--mut);font-size:.85rem;font-weight:600;margin-bottom:8px">ตัวอย่างการคำนวณ</div>
-      <div style="font-size:1rem;line-height:1.7">
-        กำไร <b class="num">20,000</b> บาท &nbsp;➜&nbsp; <span class="num">1,500</span> (15%) + <span class="num">2,000</span> (20%)<br>
-        <span style="font-weight:700;color:var(--teal)">ค่าคอมมิชชั่นรวม = <span class="num">3,500</span> บาท</span>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:1.05rem;margin-top:6px">
+        <div>📅 <b>วันพุธที่ 9 ธันวาคม 2569</b></div>
+        <div>🕥 เวลา <b>10.30 น.</b></div>
+        <div>💻 ผ่าน <b>Google Meet</b></div>
       </div>
     </div>
   </div>`;
 }
 
-function sNov(){
-  const rows=NOV.map(n=>({...n,pc:n.actual/n.target*100}));
+function sDec(){
+  const rows=DEC.map(n=>({...n,pc:n.actual/n.target*100}));
   return `<div class="slide-inner">
     <div class="eyebrow">06 · Next Month</div>
-    <h2>เป้าหมายเดือนพฤศจิกายน — ความคืบหน้า ณ วันที่ 9</h2>
-    <p class="sub">แต่ละสาขาทำยอดได้กี่ % ของเป้าเดือนพฤศจิกายนแล้ว (ข้อมูลถึงวันที่ 9) — ยังเหลือเวลาอีกมากในเดือนนี้</p>
+    <h2>เป้าหมายเดือนธันวาคม — ความคืบหน้า ณ วันที่ 5 🎄</h2>
+    <p class="sub">แต่ละสาขาทำยอดได้กี่ % ของเป้าเดือนธันวาคมแล้ว (ข้อมูลถึงวันที่ 5) — ยังเหลือเวลาอีกมากในเดือนนี้</p>
     <div style="margin-top:24px">
     ${rows.map(r=>`<div class="tgt" style="margin:14px 0">
       <span class="nm">${r.branch}</span>
@@ -472,16 +475,18 @@ function sNov(){
       <span class="meta">ทำได้ <b>${fmt(r.actual)}</b> / เป้า <b>${fmt(r.target)}</b></span>
     </div>`).join('')}
     </div>
-    <p class="sub" style="margin-top:18px;font-weight:600;color:var(--ink)">ขอบคุณทุกสาขาสำหรับความร่วมมือ 🙌</p>
+    <p class="sub" style="margin-top:18px;font-weight:600;color:var(--ink)">ขอบคุณทุกสาขาสำหรับความร่วมมือ · สุขสันต์วันคริสต์มาส 🎁</p>
   </div>`;
 }
 
 slides.push(sCover,sAgenda,sOverview);
 Object.keys(SALES).forEach(b=> slides.push(()=>sBranch(b)));
-slides.push(sAds,sFeeTitle,sRec,sNov);
+slides.push(sAds,sFeeTitle,sRec,sDec);
 
 const deck=document.getElementById('deck');
-slides.forEach((fn,i)=>{const el=document.createElement('section');el.className='slide'+(i===0?' active':'');el.innerHTML=fn();deck.appendChild(el);});
+slides.forEach((fn,i)=>{const el=document.createElement('section');el.className='slide'+(i===0?' active':'');
+  el.innerHTML='<div class="lights">'+Array.from({length:40}).map(()=>'<b></b>').join('')+'</div>'+fn();
+  deck.appendChild(el);});
 const els=[...document.querySelectorAll('.slide')];let idx=0;
 document.getElementById('tot').textContent=els.length;
 const dots=document.getElementById('dots');
@@ -493,6 +498,12 @@ document.getElementById('prev').onclick=()=>go(idx-1);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(idx+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(idx-1)}if(e.key==='Home')go(0);if(e.key==='End')go(els.length-1);});
 deck.addEventListener('click',e=>{if(e.target.closest('.nav,.dots,a,button,table'))return;const x=e.clientX,w=window.innerWidth;if(x>w*0.62)go(idx+1);else if(x<w*0.38)go(idx-1);});
 go(0);
+// snow
+(function(){const snow=document.getElementById('snow');if(!snow)return;
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const g=['❅','❆','❄','•','*'];let h='';
+ for(let i=0;i<55;i++){h+=`<i style="left:${(Math.random()*100).toFixed(1)}vw;font-size:${(Math.random()*14+8).toFixed(1)}px;opacity:${(Math.random()*.5+.35).toFixed(2)};animation-duration:${(Math.random()*8+7).toFixed(1)}s;animation-delay:${(-Math.random()*15).toFixed(1)}s;--drift:${(Math.random()*120-60).toFixed(0)}px">${g[Math.floor(Math.random()*g.length)]}</i>`;}
+ snow.innerHTML=h;})();
 </script>
 </body>
 </html>
